@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#155b50" />
+    <title>FreshDash - Groceries in minutes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FreshDash home">
+        <span class="brand-mark"><span></span></span>
+        <span>fresh<span>dash</span></span>
+      </a>
+      <button class="location" type="button" id="locationButton">
+        <span class="location-icon">⌖</span>
+        <span><small>Delivery in 12 min</small><strong>Koramangala, Bengaluru</strong></span>
+        <span class="chevron">⌄</span>
+      </button>
+      <label class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search for groceries" autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+      <button class="account" type="button" id="accountButton" aria-label="Account">
+        <span class="account-avatar">A</span>
+        <span>Account</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><b>●</b> Fresh picks, fast delivery</span>
+          <h1>Good food<br />starts here.</h1>
+          <p>Daily essentials and neighbourhood favourites, delivered to your door in minutes.</p>
+          <button class="hero-button" type="button" id="shopNow">Shop fresh <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="crate">
+            <div class="leaf leaf-a"></div><div class="leaf leaf-b"></div>
+            <div class="produce milk">MILK</div>
+            <div class="produce tomato">●</div>
+            <div class="produce greens">✦</div>
+            <div class="produce bread">▰</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ai-banner" id="aiBanner">
+        <div class="ai-icon">✦</div>
+        <div class="ai-copy">
+          <span>FreshDash AI</span>
+          <strong>What would you like to cook?</strong>
+        </div>
+        <form class="ai-form" id="aiForm">
+          <input id="dishInput" type="text" placeholder="Try: paneer butter masala for 4" />
+          <button type="submit">Fill my cart <span>→</span></button>
+        </form>
+      </section>
+
+      <section class="categories" id="categories"></section>
+
+      <section class="products-section">
+        <div class="section-heading">
+          <div>
+            <span id="sectionLabel">Handpicked for you</span>
+            <h2 id="sectionTitle">Fresh essentials</h2>
+          </div>
+          <button type="button" class="clear-filter" id="clearFilter" hidden>Clear filter ×</button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </main>
+
+    <button class="cart-pill" id="cartPill" type="button" aria-label="Open cart">
+      <span class="cart-count" id="cartCount">0</span>
+      <span>View cart</span>
+      <strong id="cartTotal">₹0</strong>
+    </button>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+      <div class="drawer-header">
+        <div><span>Your cart</span><strong id="drawerCount">0 items</strong></div>
+        <button type="button" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div class="delivery-note"><span>⚡</span><div><strong>12 min delivery</strong><small>Items are ready to pack</small></div></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer" id="drawerFooter">
+        <div class="bill-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+        <div class="bill-row"><span>Delivery fee</span><strong id="deliveryFee">₹25</strong></div>
+        <div class="bill-row grand"><span>To pay</span><strong id="grandTotal">₹25</strong></div>
+        <button type="button" id="checkoutButton">Proceed to checkout <span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal">
+        <button class="modal-close" id="modalClose" type="button">×</button>
+        <span class="modal-icon">✓</span>
+        <h2>Order ready!</h2>
+        <p>This is a demo checkout. No payment or real order will be placed.</p>
+        <button type="button" id="continueShopping">Continue shopping</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="accountModal" hidden>
+      <div class="modal account-modal">
+        <button class="modal-close" id="accountModalClose" type="button">×</button>
+        <span class="modal-icon">👤</span>
+        <h2 id="accountModalTitle">Sign in to FreshDash</h2>
+        <p id="accountModalMessage">Receive a secure sign-in link by email.</p>
+        <form id="accountForm">
+          <input id="accountEmail" type="email" placeholder="you@example.com" required />
+          <button type="submit" id="accountSubmit">Send sign-in link</button>
+        </form>
+        <button type="button" id="signOutButton" class="sign-out" hidden>Sign out</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
